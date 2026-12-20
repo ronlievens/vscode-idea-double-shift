@@ -1,0 +1,138 @@
+{
+  "name": "idea-double-shift",
+  "displayName": "IDEA Double Shift",
+  "description": "IDEA-style Double Shift search in a floating VS Code workbench overlay.",
+  "version": "1.0.0",
+  "publisher": "ronlievens",
+  "icon": "images/icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ronlievens/vscode-idea-double-shift.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ideaDoubleShift.open",
+        "title": "Double Shift: Open"
+      },
+      {
+        "command": "ideaDoubleShift.nextTab",
+        "title": "Double Shift: Next Tab"
+      },
+      {
+        "command": "ideaDoubleShift.prevTab",
+        "title": "Double Shift: Previous Tab"
+      },
+      {
+        "command": "ideaDoubleShift.previousTab",
+        "title": "Double Shift: Previous Tab"
+      },
+      {
+        "command": "ideaDoubleShift.toggleNonProjectItems",
+        "title": "Double Shift: Toggle Non-Project Items"
+      },
+      {
+        "command": "ideaDoubleShift.openToSide",
+        "title": "Double Shift: Open Selected Result to the Side"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "ideaDoubleShift.open",
+        "key": "shift shift",
+        "when": "!ideaDoubleShift.active"
+      },
+      {
+        "command": "ideaDoubleShift.nextTab",
+        "key": "shift shift",
+        "when": "ideaDoubleShift.active"
+      },
+      {
+        "command": "ideaDoubleShift.nextTab",
+        "key": "tab",
+        "when": "ideaDoubleShift.isOpen"
+      },
+      {
+        "command": "ideaDoubleShift.prevTab",
+        "key": "shift+tab",
+        "when": "ideaDoubleShift.isOpen"
+      },
+      {
+        "command": "ideaDoubleShift.openToSide",
+        "key": "alt+enter",
+        "when": "ideaDoubleShift.active"
+      }
+    ],
+    "configuration": {
+      "title": "Double Shift",
+      "properties": {
+        "ideaDoubleShift.debounceMs": {
+          "type": "number",
+          "default": 180,
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Delay in milliseconds before searching after the query changes."
+        },
+        "ideaDoubleShift.maxResults": {
+          "type": "number",
+          "default": 1000,
+          "minimum": 50,
+          "maximum": 10000,
+          "description": "Maximum number of results shown per search."
+        },
+        "ideaDoubleShift.maxIndexedFiles": {
+          "type": "number",
+          "default": 50000,
+          "minimum": 1000,
+          "maximum": 500000,
+          "description": "Maximum number of workspace files that are indexed for file and text search. Raise this for very large workspaces."
+        },
+        "ideaDoubleShift.includeNonProjectItems": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include ignored and excluded files in searches by default."
+        }
+      }
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "ideaDoubleShift.nextTab",
+          "when": "false"
+        },
+        {
+          "command": "ideaDoubleShift.previousTab",
+          "when": "false"
+        },
+        {
+          "command": "ideaDoubleShift.toggleNonProjectItems",
+          "when": "false"
+        },
+        {
+          "command": "ideaDoubleShift.openToSide",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@types/vscode": "1.85.0",
+    "typescript": "^5.4.0"
+  }
+}
